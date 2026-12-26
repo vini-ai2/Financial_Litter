@@ -1,16 +1,24 @@
-# Emergency product sprint backlog
+# Remaining product and verification backlog
 
-Deadline: **22 November 2026**. Estimates are engineering complexity (S/M/L), not calendar-day promises. Priorities: **P0** blocks a truthful/reliable live demo; **P1** materially improves correctness/demo; **P2** follow-on. No implementation has been performed as part of this audit.
+Original deadline: **22 November 2026** (passed). Estimates are engineering complexity (S/M/L), not calendar-day promises. Priorities: **P0** blocks a truthful/reliable live demo; **P1** materially improves correctness/demo; **P2** follow-on. Status refreshed on 24 December 2026 after code inspection. Documentation edits do not change application scope.
 
 ## Recommended order
 
 | Rank | Task | Priority | Complexity |
 |---:|---|---|---|
-| 1 | Establish a reproducible demo environment and verify DB, migrations, auth and browser session end-to-end | P0 | L |
-| 2 | Correct dashboard income aggregation and snapshot semantics; add finance aggregation regression tests | P0 | M |
-| 3 | Add deterministic financial calculation module and reference tests for EMI, SIP, CAGR and FD | P0 | M |
-| 4 | Harden/demo-label Monte Carlo assumptions and add deterministic sampler + boundary tests | P1 | M |
-| 5 | Make CI cover API typecheck, unit tests, web tests/build, Prisma schema validation | P1 | M |
+| 1 | Start isolated PostgreSQL and verify migrations plus authenticated API/browser journey | P0 | L |
+| 2 | Define immutable month-close snapshot semantics; retain transaction + recurring income regression coverage | P0 | M |
+| 3 | Run calculator/API/client tests and verify calculator page in browser | P0 | M |
+| 4 | Add seeded Monte Carlo replay and boundary checks | P1 | M |
+| 5 | Expand CI beyond the web production build | P1 | M |
+
+## Status at refresh
+
+- Dashboard recurring and transaction income are now added with effective-date checks; `dashboardService.test.ts` covers the logic and user scoping.
+- EMI, SIP, CAGR and FD service functions, API endpoints, UI route and reference/client test files now exist. The attempted test commands did not start because npm reported `ENOSPC`.
+- Stock portfolio valuation, manual user prices, rebalance preview and portfolio snapshot APIs have been added; there is no automated quote provider.
+- The isolated PostgreSQL runner exists but Docker Desktop's Linux engine was unavailable, so migration deployment and database tests did not run.
+- CI remains a web build only. The detailed task descriptions below record the original acceptance criteria and should be read against this status.
 
 ## Tasks
 
